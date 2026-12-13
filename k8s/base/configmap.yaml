@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: targeting-service-config
+  namespace: targeting
+  labels:
+    app.kubernetes.io/name: targeting-service
+    app.kubernetes.io/part-of: togglemaster
+data:
+  PORT: "8003"
+  AUTH_SERVICE_URL: "http://auth-service.auth.svc.cluster.local:8001"
+  # Login no banco por token IAM (role do pod), sem senha. O usuário targeting_app é criado pelo
+  # Terraform com GRANT rds_iam. Host e banco: terraform output database_iam_login.
+  DB_IAM_AUTH: "true"
+  DB_HOST: "tech-challenge-eks-dev-targeting.cmraac0kqixc.us-east-1.rds.amazonaws.com"
+  DB_PORT: "5432"
+  DB_NAME: "targeting_db"
+  DB_USER: "targeting_app"
+  AWS_REGION: "us-east-1"

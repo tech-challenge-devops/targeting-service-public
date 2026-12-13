@@ -1,0 +1,31 @@
+# Ambiente dev: só o que muda em relação a ../../base (conta, role IRSA, filas, hosts e tag da imagem).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: targeting
+resources:
+  - ../../base
+images:
+  - name: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/targeting-service
+    newName: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/targeting-service
+    newTag: latest # o workflow troca pela tag informada
+patches:
+  - target:
+      kind: ServiceAccount
+      name: targeting-service
+    patch: |-
+      apiVersion: v1
+      kind: ServiceAccount
+      metadata:
+        name: targeting-service
+        annotations:
+          eks.amazonaws.com/role-arn: arn:aws:iam::<ACCOUNT_ID>:role/togglemaster-dev-targeting-service
+  - target:
+      kind: ConfigMap
+      name: targeting-service-config
+    patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: targeting-service-config
+      data:
+          DB_HOST: "tech-challenge-eks-dev-targeting.cmraac0kqixc.us-east-1.rds.amazonaws.com"

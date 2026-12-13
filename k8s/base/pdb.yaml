@@ -1,0 +1,14 @@
+# Com os nós Spot sendo trocados, garante que sempre sobre ao menos 1 pod no ar.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: targeting-service
+  namespace: targeting
+  labels:
+    app.kubernetes.io/name: targeting-service
+    app.kubernetes.io/part-of: togglemaster
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: targeting-service
